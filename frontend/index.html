@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>URL Shortener</title>
+
+    <style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+text-align:center;
+width:400px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+button{
+padding:12px 20px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:14px;
+}
+
+button:hover{
+background:#5a67d8;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+word-wrap:break-word;
+}
+
+a{
+color:#667eea;
+font-weight:bold;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔗 URL Shortener</h1>
+
+    <input
+            type="text"
+            id="urlInput"
+            placeholder="Paste your long URL here"
+    />
+
+    <br>
+
+    <button onclick="shortenUrl()">Shorten URL</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+async function shortenUrl(){
+
+let url=document.getElementById("urlInput").value;
+
+if(url===""){
+alert("Please enter a URL");
+return;
+}
+
+let response=await fetch("http://localhost:8080/shorten",{
+method:"POST",
+headers:{
+"Content-Type":"text/plain"
+},
+body:url
+});
+
+let shortCode=await response.text();
+
+let shortLink="http://localhost:8080/"+shortCode;
+
+document.getElementById("result").innerHTML=
+"Short URL:<br><a href='"+shortLink+"' target='_blank'>"+shortLink+"</a>";
+
+}
+
+</script>
+
+</body>
+</html>
